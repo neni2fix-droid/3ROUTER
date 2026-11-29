@@ -28,3 +28,25 @@ Thumbs.db
 # Unrelated third-party DeepSeek Harness bundle present in the working tree.
 # Not part of OPENTRINITY; preserved untouched per SPEC.md §21 / rule 9.
 cli-anything-dsh-bundle/
+
+# Agent/tool runtime caches (never committed)
+.codex-home/
+.acceptance-userdata/
+.demo-userdata/
+.ui-live/
+.commandcode/
+
+# Pip build / ephemeral caches
+pip-*/
+pip-build-*/
+pip-ephem-wheel-cache-*/
+pip-install-*/
+
+# Executables and build output
+opentrinity.exe
+*.exe
+dist/
+
+# Logs
+logs-*/
+*.log
