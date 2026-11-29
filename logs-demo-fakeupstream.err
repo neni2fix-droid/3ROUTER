@@ -1,0 +1,19 @@
+2026/11/24 21:37:21 fake upstream ready on 11001,11002,11003
+2026/11/24 21:37:21 fake upstream slot B listening on 127.0.0.1:11002
+2026/11/24 21:37:21 fake upstream slot A listening on 127.0.0.1:11001
+2026/11/24 21:37:21 fake upstream slot C listening on 127.0.0.1:11003
+2026/11/24 22:39:54 slot=11001 request#1 mode=ok stream=false tools=0 model=fake-model
+2026/11/24 22:39:58 slot=11001 request#1 mode=ok stream=false tools=0 model=fake-model
+2026/11/24 22:39:59 slot=11002 request#1 mode=ok stream=false tools=0 model=fake-model
+2026/11/24 22:40:04 slot=11001 request#1 mode=ok stream=false tools=0 model=fake-model
+2026/11/24 22:40:04 slot=11002 request#1 mode=ok stream=false tools=0 model=fake-model
+2026/11/24 22:40:05 slot=11003 request#1 mode=ok stream=false tools=0 model=fake-model
+2026/11/24 22:40:09 slot=11001 request#1 mode=ok stream=false tools=0 model=fake-model
+2026/11/24 22:40:09 slot=11002 request#1 mode=ok stream=false tools=0 model=fake-model
+2026/11/24 22:40:09 slot=11003 request#1 mode=ok stream=false tools=0 model=fake-model
+2026/11/24 22:40:32 slot=11001 request#1 mode=ok stream=true tools=0 model=fake-model
+2026/11/24 22:40:32 slot=11002 request#1 mode=ok stream=true tools=0 model=fake-model
+2026/11/24 22:40:36 slot=11001 request#1 mode=sse_fail_after_content stream=true tools=0 model=fake-model
+2026/11/24 22:40:39 slot=11001 request#1 mode=ok stream=false tools=0 model=fake-model
+2026/11/24 22:40:42 slot=11001 request#1 mode=ok stream=false tools=1 model=fake-model
+2026/11/24 22:40:46 slot=11001 request#1 mode=sse_tool_ok stream=true tools=1 model=fake-model

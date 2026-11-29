@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OPENTRINITY — Local Gateway Console</title>
+<style>
+  :root{
+    --bg:#0b0d10; --panel:#12151a; --panel2:#171b21; --line:#242a33;
+    --txt:#e7ebf0; --dim:#8b97a7; --faint:#5d6875;
+    --ok:#3ddc97; --warn:#f5c451; --bad:#f2555a; --accent:#5aa9ff;
+    --mono:ui-monospace,SFMono-Regular,"JetBrains Mono",Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);
+       font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;
+       font-size:14px;line-height:1.45}
+  a{color:var(--accent);text-decoration:none}
+  header{display:flex;align-items:center;gap:16px;padding:14px 22px;
+         border-bottom:1px solid var(--line);background:linear-gradient(180deg,#12161c,#0d1014);
+         position:sticky;top:0;z-index:5}
+  .brand{font-weight:650;letter-spacing:.3px}
+  .brand small{color:var(--faint);font-weight:400;margin-left:8px;letter-spacing:0}
+  .pill{font-family:var(--mono);font-size:11px;padding:3px 9px;border-radius:999px;
+        border:1px solid var(--line);color:var(--dim);background:#0f1318}
+  .pill.ok{color:var(--ok);border-color:#1d4b3a;background:#0e1a15}
+  .pill.bad{color:var(--bad);border-color:#4b2224;background:#1a1011}
+  .pill.warn{color:var(--warn);border-color:#4b3f1d;background:#1a1710}
+  .spacer{flex:1}
+  main{padding:22px;max-width:1360px;margin:0 auto;display:grid;gap:16px;
+       grid-template-columns:repeat(12,1fr)}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px;min-width:0}
+  .card h2{margin:0 0 12px;font-size:12px;letter-spacing:.11em;text-transform:uppercase;color:var(--faint);font-weight:600}
+  .col-6{grid-column:span 6}.col-4{grid-column:span 4}.col-8{grid-column:span 8}.col-12{grid-column:span 12}
+  @media (max-width:1040px){.col-6,.col-4,.col-8{grid-column:span 12}}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  @media (max-width:900px){.stats{grid-template-columns:repeat(2,1fr)}}
+  .stat{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+  .stat .k{font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:var(--faint)}
+  .stat .v{font-family:var(--mono);font-size:19px;margin-top:6px}
+  .dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:7px;vertical-align:middle}
+  .dot.ok{background:var(--ok);box-shadow:0 0 8px #3ddc9788}
+  .dot.bad{background:var(--bad);box-shadow:0 0 8px #f2555a88}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th{text-align:left;font-weight:500;color:var(--faint);font-size:11px;text-transform:uppercase;
+     letter-spacing:.08em;padding:0 10px 8px;border-bottom:1px solid var(--line)}
+  td{padding:9px 10px;border-bottom:1px solid #1b2029;font-family:var(--mono);font-size:12.5px;vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  .slot{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:6px;
+        background:#16212e;color:var(--accent);font-weight:600;font-size:11px}
+  .muted{color:var(--dim)}
+  pre{margin:0;font-family:var(--mono);font-size:12px;line-height:1.55;color:#c7d1dc;
+      background:#0e1116;border:1px solid var(--line);border-radius:8px;padding:12px;
+      max-height:280px;overflow:auto;white-space:pre-wrap;word-break:break-word}
+  .tabs{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+  .tab{font-family:var(--mono);font-size:11.5px;padding:5px 11px;border-radius:6px;border:1px solid var(--line);
+       color:var(--dim);background:#0f1318;cursor:pointer}
+  .tab.active{color:var(--txt);border-color:#35507a;background:#141c27}
+  .row{display:flex;gap:8px;align-items:flex-end}
+  textarea{flex:1;min-height:74px;resize:vertical;background:#0d1014;color:var(--txt);
+           border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-family:inherit;font-size:13px}
+  button{background:#1b2531;color:var(--txt);border:1px solid #2c3a4b;border-radius:8px;
+         padding:9px 16px;font-size:13px;cursor:pointer;font-family:inherit}
+  button:hover{background:#22303f;border-color:#3c506a}
+  button:disabled{opacity:.5;cursor:default}
+  .kv{display:grid;grid-template-columns:150px 1fr;gap:6px 14px;font-family:var(--mono);font-size:12.5px}
+  .kv .k{color:var(--faint)}
+  .answer{margin-top:12px;border:1px solid var(--line);border-radius:8px;padding:12px;
+          background:#0e1116;min-height:52px;white-space:pre-wrap;font-size:13.5px}
+  .answer .meta{font-family:var(--mono);font-size:11px;color:var(--faint);margin-bottom:8px}
+  .bar{height:4px;background:#1a2029;border-radius:3px;overflow:hidden;margin-top:8px}
+  .bar > i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),#7b6cff)}
+  footer{padding:6px 22px 26px;color:var(--faint);font-size:11.5px;max-width:1360px;margin:0 auto}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">OPENTRINITY <small>local AI gateway · read-only console</small></div>
+  <span class="pill" id="pill-status">checking…</span>
+  <span class="pill" id="pill-gen">gen —</span>
+  <span class="spacer"></span>
+  <span class="pill" id="pill-clock">—</span>
+</header>
+
+<main>
+  <section class="card col-12">
+    <h2>Service topology</h2>
+    <div class="stats">
+      <div class="stat"><div class="k">Supervisor</div><div class="v" id="s-sup">—</div></div>
+      <div class="stat"><div class="k">Gateway · :3888</div><div class="v" id="s-gw">—</div></div>
+      <div class="stat"><div class="k">LiteLLM · :3889</div><div class="v" id="s-ll">—</div></div>
+      <div class="stat"><div class="k">Control · :8369</div><div class="v" id="s-ct">—</div></div>
+    </div>
+  </section>
+
+  <section class="card col-6">
+    <h2>Routing chain — A → B → C fallback</h2>
+    <table>
+      <thead><tr><th>Slot</th><th>Model</th><th>Provider</th><th>State</th></tr></thead>
+      <tbody id="route-body"><tr><td colspan="4" class="muted">loading…</td></tr></tbody>
+    </table>
+    <div class="bar"><i id="route-bar" style="width:0%"></i></div>
+    <p class="muted" style="margin:12px 0 0;font-size:12px">
+      Public alias <code>nenifix-coder</code> maps to these three slots in order. All selection and fallback is owned by LiteLLM;
+      the Go gateway never picks a provider.
+    </p>
+  </section>
+
+  <section class="card col-6">
+    <h2>Instance</h2>
+    <div class="kv" id="instance"></div>
+  </section>
+
+  <section class="card col-8">
+    <h2>Live inference through the gateway</h2>
+    <div class="row">
+      <textarea id="prompt" placeholder="Ask anything — this request goes through the Go gateway on :3888 into LiteLLM on :3889 and out to the A slot."></textarea>
+      <button id="send">Send</button>
+    </div>
+    <div class="answer" id="answer"><span class="muted">No request yet.</span></div>
+  </section>
+
+  <section class="card col-4">
+    <h2>Generation history</h2>
+    <table>
+      <thead><tr><th>ID</th><th>Status</th><th>Created</th></tr></thead>
+      <tbody id="gen-body"><tr><td colspan="3" class="muted">loading…</td></tr></tbody>
+    </table>
+    <h2 style="margin-top:18px">Generated config hash</h2>
+    <pre id="hash" style="max-height:70px">—</pre>
+  </section>
+
+  <section class="card col-6">
+    <h2>LiteLLM configuration (secrets redacted)</h2>
+    <pre id="yaml" style="max-height:360px">loading…</pre>
+  </section>
+
+  <section class="card col-6">
+    <h2>Logs</h2>
+    <div class="tabs" id="log-tabs">
+      <div class="tab active" data-log="gateway">gateway</div>
+      <div class="tab" data-log="supervisor">supervisor</div>
+      <div class="tab" data-log="litellm">litellm</div>
+      <div class="tab" data-log="control">control</div>
+    </div>
+    <pre id="log" style="max-height:360px">loading…</pre>
+  </section>
+</main>
+
+<footer id="footer">Loopback only · no write operations · secrets never sent to the browser</footer>
+
+<script>
+const $ = (id) => document.getElementById(id);
+let DATA = null;
+let currentLog = "gateway";
+
+function dot(up, label){
+  return `<span class="dot ${up ? "ok" : "bad"}"></span>${label ?? (up ? "up" : "down")}`;
+}
+
+function esc(s){ return String(s).replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c])); }
+
+async function refresh(){
+  try{
+    const r = await fetch("/api/status", {cache:"no-store"});
+    DATA = await r.json();
+  }catch(e){
+    $("pill-status").className = "pill bad";
+    $("pill-status").textContent = "console offline";
+    return;
+  }
+  const st = DATA.control || {};
+  const live = st.initialized && st.litellm_ready;
+  $("pill-status").className = "pill " + (live ? "ok" : "warn");
+  $("pill-status").textContent = live ? "running" : "degraded";
+  $("pill-gen").textContent = "gen " + (st.generation_id ?? "—");
+  $("pill-clock").textContent = new Date().toLocaleTimeString();
+
+  const started = st.started_at ? new Date(st.started_at) : null;
+  const upFor = started ? fmtDur(Date.now() - started.getTime()) : "—";
+
+  $("s-sup").innerHTML = dot(st.initialized, (st.pids && st.pids.supervisor) ? "pid " + st.pids.supervisor : "stopped");
+  $("s-gw").innerHTML = dot(DATA.gateway && !DATA.gateway.error,
+      (st.pids && st.pids.gateway) ? "pid " + st.pids.gateway + " · up " + upFor : "down");
+  $("s-ll").innerHTML = dot(DATA.litellm && DATA.litellm.up,
+      DATA.litellm && DATA.litellm.up ? "ready · pid " + ((st.pids||{}).litellm ?? "—") : "not ready");
+  $("s-ct").innerHTML = dot(!!st.initialized,
+      (st.pids && st.pids.control) ? "pid " + st.pids.control : "down");
+
+  // routing chain
+  const providers = {};
+  (DATA.providers || []).forEach(line => {
+    const [id, name, base] = line.split("\t");
+    providers[id] = {name, base};
+  });
+  const models = {};
+  (DATA.models || []).forEach(line => {
+    const p = line.split("\t");
+    models[p[0]] = {provider: p[1], model: p[2]};
+  });
+  const rows = (DATA.deployments || []).map(line => {
+    const m = line.match(/^(\w)\tmodel=(\d+)\tname=(.*?)\tenabled=(\w+)$/);
+    if(!m) return "";
+    const [, slot, mid, name, en] = m;
+    const prov = providers[(models[mid]||{}).provider] || {};
+    return `<tr><td><span class="slot">${slot}</span></td>
+      <td>${esc(name)}</td>
+      <td class="muted">${esc(prov.name || "—")}</td>
+      <td>${en === "true" ? dot(true, "enabled") : dot(false, "disabled")}</td></tr>`;
+  });
+  $("route-body").innerHTML = rows.join("") || `<tr><td colspan="4" class="muted">no deployments</td></tr>`;
+  $("route-bar").style.width = Math.min(100, rows.length * 33.4) + "%";
+
+  // instance
+  $("instance").innerHTML = [
+    ["Version", DATA.status_cli && DATA.status_cli[1] ? DATA.status_cli[1].replace("version: ","") : "—"],
+    ["Started", st.started_at ? new Date(st.started_at).toLocaleString() : "—"],
+    ["Uptime", upFor],
+    ["Gateway key", DATA.gateway_key_masked + " (masked)"],
+    ["Alias", "<code>nenifix-coder</code>"],
+    ["Config", DATA.state && DATA.state.litellm_config ? DATA.state.litellm_config.split(/[\\/]/).pop() : "—"],
+    ["Credentials", (DATA.credentials && DATA.credentials.length ? DATA.credentials.length + " referenced" : "none listed")],
+    ["Bindings", "127.0.0.1 only · job-object contained"],
+  ].map(([k,v]) => `<div class="k">${k}</div><div>${v}</div>`).join("");
+
+  // generations
+  const gens = (DATA.generations && DATA.generations.data) || [];
+  $("gen-body").innerHTML = gens.map(g => `<tr><td>${g.id}</td>
+      <td>${g.status === "active" ? dot(true, "active") : `<span class="muted">${esc(g.status)}</span>`}</td>
+      <td class="muted">${new Date(g.created_at).toLocaleString()}</td></tr>`).join("")
+      || `<tr><td colspan="3" class="muted">none</td></tr>`;
+  $("hash").textContent = gens.length ? gens[0].sha256 : "—";
+
+  $("yaml").textContent = DATA.yaml || "—";
+  renderLog();
+}
+
+function renderLog(){
+  if(!DATA || !DATA.logs) return;
+  $("log").textContent = (DATA.logs[currentLog] || []).join("\n") || "(empty)";
+  $("log").scrollTop = $("log").scrollHeight;
+}
+
+function fmtDur(ms){
+  const s = Math.floor(ms/1000), d = Math.floor(s/86400), h = Math.floor(s%86400/3600), m = Math.floor(s%3600/60);
+  if(d) return `${d}d ${h}h`;
+  if(h) return `${h}h ${m}m`;
+  return `${m}m`;
+}
+
+document.querySelectorAll("#log-tabs .tab").forEach(t => {
+  t.onclick = () => {
+    document.querySelectorAll("#log-tabs .tab").forEach(x => x.classList.remove("active"));
+    t.classList.add("active");
+    currentLog = t.dataset.log;
+    renderLog();
+  };
+});
+
+$("send").onclick = async () => {
+  const prompt = $("prompt").value.trim();
+  if(!prompt) return;
+  $("send").disabled = true;
+  $("answer").innerHTML = `<span class="muted">Routing through :3888 → LiteLLM :3889 …</span>`;
+  const t0 = performance.now();
+  try{
+    const r = await fetch("/api/chat", {method:"POST", headers:{"Content-Type":"application/json"},
+                                        body: JSON.stringify({prompt})});
+    const d = await r.json();
+    const ms = Math.round(performance.now() - t0);
+    if(d.error){
+      $("answer").innerHTML = `<div class="meta">error after ${ms} ms</div><span style="color:var(--bad)">${esc(d.error)}</span>`;
+    }else{
+      const u = d.usage || {};
+      const body = d.content || d.reasoning || "(empty)";
+      $("answer").innerHTML =
+        `<div class="meta">served by ${esc(d.model_served||"?")} via ${esc(d.provider||"?")} · ${ms} ms · ` +
+        `prompt ${u.prompt_tokens??"?"} tok · completion ${u.completion_tokens??"?"} tok · finish ${esc(d.finish||"?")}</div>` +
+        esc(body) + (d.content ? "" : `<div class="muted" style="margin-top:8px;font-size:12px">`
+        + `(reasoning only — token budget exhausted before any answer text)</div>`);
+    }
+  }catch(e){
+    $("answer").innerHTML = `<span style="color:var(--bad)">${esc(e)}</span>`;
+  }
+  $("send").disabled = false;
+  refresh();
+};
+
+refresh();
+setInterval(refresh, 5000);
+</script>
+</body>
+</html>

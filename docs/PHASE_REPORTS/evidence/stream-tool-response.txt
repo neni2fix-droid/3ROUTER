@@ -1,0 +1,4 @@
+data: {"id":"chatcmpl-442cfd8f-fd21-4a9b-9ee4-2169a53704bb","created":1795560046,"model":"fake-model","object":"chat.completion.chunk","choices":[{"finish_reason":"stop","index":0,"delta":{}}]}
+
+data: [DONE]
+

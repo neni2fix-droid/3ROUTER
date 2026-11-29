@@ -1,0 +1,8 @@
+model = "nenifix-coder"
+model_provider = "opentrinity"
+
+[model_providers.opentrinity]
+name = "OPENTRINITY local gateway"
+base_url = "http://127.0.0.1:3888/v1"
+env_key = "OPENTRINITY_API_KEY"
+wire_api = "responses"
