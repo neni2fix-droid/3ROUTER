@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>OPENTRINITY</title>
+<link rel="icon" href="opentrinity-o-mark.svg" type="image/svg+xml"/>
+<link rel="stylesheet" href="app.css"/>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <img class="brand-mark" src="opentrinity-o-mark.svg" alt="OPENTRINITY logo"/>
+    <div class="brand-text">
+      <div class="brand-name">OPENTRINITY</div>
+      <div class="brand-sub">NENIFIX</div>
+    </div>
+  </div>
+  <div class="topbar-actions">
+    <div id="statusPill" class="pill pill-off"><span class="dot"></span><span id="statusText">connecting…</span></div>
+    <button id="btnApply" class="btn btn-ghost">Apply config</button>
+    <button id="btnRestart" class="btn btn-ghost">Restart</button>
+    <button id="btnStop" class="btn btn-ghost">Stop</button>
+    <button id="btnStart" class="btn btn-primary">Start gateway</button>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="col col-main">
+
+    <div class="panel">
+      <div class="panel-head">
+        <h2>Providers</h2>
+        <button id="btnAddProvider" class="btn btn-small">+ Add provider</button>
+      </div>
+      <form id="providerForm" class="form hidden">
+        <input id="pName" placeholder="Name — OpenAI" autocomplete="off" required/>
+        <input id="pBase" placeholder="https://api.openai.com/v1" autocomplete="off" required/>
+        <select id="pKind">
+          <option value="openai-compatible">openai-compatible</option>
+          <option value="anthropic">anthropic</option>
+          <option value="gemini">gemini</option>
+        </select>
+        <button class="btn btn-primary btn-small" type="submit">Add</button>
+        <button class="btn btn-ghost btn-small" type="button" id="pCancel">Cancel</button>
+      </form>
+      <div id="providerList" class="stack"></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <h2>Models</h2>
+        <span class="hint">register a model per provider</span>
+      </div>
+      <div id="modelList" class="stack"></div>
+    </div>
+
+  </section>
+
+  <section class="col col-side">
+
+    <div class="panel">
+      <div class="panel-head">
+        <h2>Slot assignment</h2>
+        <span class="hint">A → B → C fallback order</span>
+      </div>
+      <div id="slotList" class="stack"></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><h2>Status</h2></div>
+      <div id="statusPanel" class="kv"></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><h2>Health</h2></div>
+      <div id="doctorList" class="stack"></div>
+    </div>
+
+    <div class="panel panel-grow">
+      <div class="panel-head">
+        <h2>Logs</h2>
+        <select id="logPicker" class="mini-select"></select>
+      </div>
+      <pre id="logView" class="logview"></pre>
+    </div>
+
+  </section>
+</main>
+
+<footer class="statusbar"><span id="toast"></span></footer>
+<script src="app.js"></script>
+</body>
+</html>

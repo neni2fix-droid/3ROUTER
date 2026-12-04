@@ -47,6 +47,17 @@ opentrinity.exe
 *.exe
 dist/
 
+# The dashboard frontend in gui/frontend/dist IS source, not build output
+!gui/frontend/dist/
+
+# Wails build output
+gui/build/bin/
+
 # Logs
 logs-*/
 *.log
+
+# Wails generated bindings and the WebView2 profile
+# (gui/frontend/dist is source, not build output - keep it tracked)
+gui/frontend/wailsjs/
+.webview2/

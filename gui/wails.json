@@ -1,0 +1,20 @@
+{
+  "$schema": "https://wails.io/schemas/config.v2.json",
+  "name": "OPENTRINITY",
+  "outputfilename": "opentrinity-gui",
+  "frontend:install": "cmd /c exit 0",
+  "frontend:build": "cmd /c exit 0",
+  "frontend:dev:watcher": "cmd /c exit 0",
+  "frontend:dev:serverUrl": "auto",
+  "author": {
+    "name": "Nenifix",
+    "email": "info@nenifix.com"
+  },
+  "info": {
+    "companyName": "Nenifix",
+    "productName": "OPENTRINITY",
+    "productVersion": "mvp-0.1.0",
+    "copyright": "Nenifix",
+    "comments": "Local-only OpenAI-compatible gateway with A/B/C fallback"
+  }
+}

@@ -105,3 +105,52 @@ Every completed task is recorded here in chronological order (newest at the bott
 - **Verification:**
   - `CGO_ENABLED=0 GOPROXY=off go build -o dist/opentrinity.exe ./cmd/opentrinity`: exit code 0.
   - `go test -vet=off -count=1 ./...`: PASS across all 9 tested packages (`cmd/opentrinity`, `internal/apply`, `internal/config`, `internal/control`, `internal/database`, `internal/gateway`, `internal/routingconfig`, `internal/supervisor`, `internal/tui`).
+
+---
+
+## OPENTRINITY desktop dashboard (Wails GUI) — 2026-12-03
+
+### Completed: Native desktop dashboard with the OPENTRINITY O logo
+- **Scope:**
+  - Built a Wails v2 desktop app for the OPENTRINITY gateway, moving past the
+    plan-only state recorded in [PLAN_GUI_SETUP.md](file:///c:/Users/ai9/Documents/opentrinity/PLAN_GUI_SETUP.md).
+  - New shared Go binding layer `internal/guiapi` wraps the existing store,
+    validators and Windows Credential Manager handling, so the dashboard and the
+    CLI cannot drift apart. Secrets are never returned to the frontend.
+  - Dashboard covers the full scope: provider cards (add/remove, enable
+    toggle, API key entry, model registration), A/B/C slot assignment, live
+    status, health checks, log viewer, and Start / Stop / Restart / Apply
+    gateway controls.
+  - Brand: the O logo from `brand/` is the window icon, the dashboard header
+    mark and the favicon.
+- **Files created:**
+  - [internal/guiapi/api.go](file:///c:/Users/ai9/Documents/opentrinity/internal/guiapi/api.go)
+  - [internal/guiapi/providers.go](file:///c:/Users/ai9/Documents/opentrinity/internal/guiapi/providers.go)
+  - [internal/guiapi/models.go](file:///c:/Users/ai9/Documents/opentrinity/internal/guiapi/models.go)
+  - [internal/guiapi/process.go](file:///c:/Users/ai9/Documents/opentrinity/internal/guiapi/process.go)
+  - [gui/main.go](file:///c:/Users/ai9/Documents/opentrinity/gui/main.go)
+  - [gui/app.go](file:///c:/Users/ai9/Documents/opentrinity/gui/app.go)
+  - [gui/wails.json](file:///c:/Users/ai9/Documents/opentrinity/gui/wails.json)
+  - [gui/go.mod](file:///c:/Users/ai9/Documents/opentrinity/gui/go.mod)
+  - [gui/frontend/dist/index.html](file:///c:/Users/ai9/Documents/opentrinity/gui/frontend/dist/index.html)
+  - [gui/frontend/dist/app.css](file:///c:/Users/ai9/Documents/opentrinity/gui/frontend/dist/app.css)
+  - [gui/frontend/dist/app.js](file:///c:/Users/ai9/Documents/opentrinity/gui/frontend/dist/app.js)
+  - [gui/build/appicon.png](file:///c:/Users/ai9/Documents/opentrinity/gui/build/appicon.png)
+  - [gui/README.md](file:///c:/Users/ai9/Documents/opentrinity/gui/README.md)
+  - [brand/opentrinity-o-mark.svg](file:///c:/Users/ai9/Documents/opentrinity/brand/opentrinity-o-mark.svg)
+  - [brand/opentrinity-o-icon.png](file:///c:/Users/ai9/Documents/opentrinity/brand/opentrinity-o-icon.png)
+- **Files changed:**
+  - [progress.md](file:///c:/Users/ai9/Documents/opentrinity/progress.md)
+  - [.gitignore](file:///c:/Users/ai9/Documents/opentrinity/.gitignore)
+- **Verification:**
+  - `go build ./internal/guiapi/`: exit code 0.
+  - `go build -C gui ./...`: exit code 0.
+  - `wails build -tags native_webview2loader -o opentrinity-gui`: built
+    `gui/build/bin/opentrinity-gui.exe` (15,638,016 bytes).
+  - Launched the built exe and confirmed the `OPENTRINITY` window renders the
+    dashboard with the O logo, the three configured providers, the A/B/C slot
+    assignments and live port status.
+  - **Known constraint:** the `native_webview2loader` build tag is required on
+    this machine. With Wails' default loader, WebView2 aborts startup with
+    `error creating controller with 8000ffff: Catastrophic failure`. See
+    [gui/README.md](file:///c:/Users/ai9/Documents/opentrinity/gui/README.md).

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="OPENTRINITY">
+  <defs>
+    <linearGradient id="arcA" gradientUnits="userSpaceOnUse" x1="256" y1="88" x2="401.492" y2="340">
+      <stop offset="0%" stop-color="#8be9fd"/>
+      <stop offset="100%" stop-color="#3fe0c4"/>
+    </linearGradient>
+    <linearGradient id="arcB" gradientUnits="userSpaceOnUse" x1="401.492" y1="340" x2="110.508" y2="340">
+      <stop offset="0%" stop-color="#3fe0c4"/>
+      <stop offset="100%" stop-color="#50fa7b"/>
+    </linearGradient>
+    <linearGradient id="arcC" gradientUnits="userSpaceOnUse" x1="110.508" y1="340" x2="256" y2="88">
+      <stop offset="0%" stop-color="#50fa7b"/>
+      <stop offset="100%" stop-color="#8be9fd"/>
+    </linearGradient>
+    <radialGradient id="coreHalo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#eafff8" stop-opacity="0.85"/>
+      <stop offset="38%" stop-color="#8be9fd" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#8be9fd" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="core" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="70%" stop-color="#d6fff2"/>
+      <stop offset="100%" stop-color="#8be9fd"/>
+    </radialGradient>
+  </defs>
+
+  <circle cx="256" cy="256" r="168" fill="none" stroke="#57e8d5" stroke-width="68"/>
+  <path d="M 256 88 A 168 168 0 0 1 401.492 340" fill="none" stroke="url(#arcA)" stroke-width="68"/>
+  <path d="M 401.492 340 A 168 168 0 0 1 110.508 340" fill="none" stroke="url(#arcB)" stroke-width="68"/>
+  <path d="M 110.508 340 A 168 168 0 0 1 256 88" fill="none" stroke="url(#arcC)" stroke-width="68"/>
+
+  <circle cx="256" cy="256" r="80" fill="url(#coreHalo)"/>
+  <circle cx="256" cy="256" r="26" fill="url(#core)"/>
+</svg>

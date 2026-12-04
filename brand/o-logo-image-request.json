@@ -1,0 +1,10 @@
+{
+  "requests": [
+    {
+      "prompt": "Logo design for OPENTRINITY, a Windows developer tool that holds three model provider API keys in slots A, B and C and routes every request through them in automatic fallback order, so AI usage never stops. Create a single centered brand lockup on a deep near-black charcoal background with a soft radial glow behind the mark.\n\nEmblem: a bold geometric letter O built as one continuous unbroken loop, composed of exactly three seamlessly joined arcs of equal length, one per provider slot, flowing around the ring in the order A, B, C. The three arcs join perfectly at their ends into a single closed ring, with the loop reading as unbroken and never stopping. Inside the O sits a small bright circular core with a soft halo, reading as the single local endpoint that all traffic passes through. Flat vector style, precise geometric construction, clean uniform stroke weight, crisp edges, strong silhouette, balanced negative space, reads clearly at small sizes.\n\nColor: the arcs run luminous cyan (#8be9fd) fading into teal and fresh green (#50fa7b), with electric blue (#3aa6ff) accents, against the deep near-black background.\n\nBelow the emblem set the wordmark OPENTRINITY in a modern geometric sans-serif, all capitals, generous letterspacing, in near-white (#fafafa), with a small muted grey caption NENIFIX beneath it. Balanced vertical stack, emblem centered above the wordmark, plenty of breathing room, symmetrical, professional tech-brand identity, high fidelity, crisp.",
+      "aspect_ratio": "1:1",
+      "area": "4K",
+      "output_file": "opentrinity-o-logo"
+    }
+  ]
+}

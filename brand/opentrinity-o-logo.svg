@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-labelledby="otTitle otDesc">
+  <title id="otTitle">OPENTRINITY logo</title>
+  <desc id="otDesc">A letter O formed by three seamlessly joined arcs flowing cyan, teal and green around a bright core, above the OPENTRINITY wordmark and the NENIFIX caption.</desc>
+
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#1f7d8c" stop-opacity="0.55"/>
+      <stop offset="45%" stop-color="#153c4d" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#0a0e12" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="arcA" gradientUnits="userSpaceOnUse" x1="512" y1="230" x2="676.545" y2="515">
+      <stop offset="0%" stop-color="#8be9fd"/>
+      <stop offset="100%" stop-color="#3fe0c4"/>
+    </linearGradient>
+    <linearGradient id="arcB" gradientUnits="userSpaceOnUse" x1="676.545" y1="515" x2="347.455" y2="515">
+      <stop offset="0%" stop-color="#3fe0c4"/>
+      <stop offset="100%" stop-color="#50fa7b"/>
+    </linearGradient>
+    <linearGradient id="arcC" gradientUnits="userSpaceOnUse" x1="347.455" y1="515" x2="512" y2="230">
+      <stop offset="0%" stop-color="#50fa7b"/>
+      <stop offset="100%" stop-color="#8be9fd"/>
+    </linearGradient>
+
+    <radialGradient id="coreHalo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#eafff8" stop-opacity="0.80"/>
+      <stop offset="35%" stop-color="#8be9fd" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#8be9fd" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="core" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="70%" stop-color="#d6fff2"/>
+      <stop offset="100%" stop-color="#8be9fd"/>
+    </radialGradient>
+
+    <radialGradient id="nodeCyan" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#d8fbff" stop-opacity="0.90"/>
+      <stop offset="40%" stop-color="#8be9fd" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#8be9fd" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="nodeTeal" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#d5fff6" stop-opacity="0.90"/>
+      <stop offset="40%" stop-color="#3fe0c4" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#3fe0c4" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="nodeGreen" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#e6ffee" stop-opacity="0.90"/>
+      <stop offset="40%" stop-color="#50fa7b" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#50fa7b" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- backdrop -->
+  <rect width="1024" height="1024" fill="#0a0e12"/>
+  <ellipse cx="512" cy="420" rx="450" ry="450" fill="url(#glow)"/>
+
+  <!-- the O: one continuous ring of three seamlessly joined arcs, one per provider slot -->
+  <circle cx="512" cy="420" r="190" fill="none" stroke="#57e8d5" stroke-width="76"/>
+  <path d="M 512 230 A 190 190 0 0 1 676.545 515" fill="none" stroke="url(#arcA)" stroke-width="76"/>
+  <path d="M 676.545 515 A 190 190 0 0 1 347.455 515" fill="none" stroke="url(#arcB)" stroke-width="76"/>
+  <path d="M 347.455 515 A 190 190 0 0 1 512 230" fill="none" stroke="url(#arcC)" stroke-width="76"/>
+
+  <!-- slot nodes at the three arc junctions -->
+  <circle cx="676.545" cy="515" r="26" fill="url(#nodeTeal)"/>
+  <circle cx="676.545" cy="515" r="6" fill="#f2fffc"/>
+  <circle cx="347.455" cy="515" r="26" fill="url(#nodeGreen)"/>
+  <circle cx="347.455" cy="515" r="6" fill="#f4fff7"/>
+  <circle cx="512" cy="230" r="26" fill="url(#nodeCyan)"/>
+  <circle cx="512" cy="230" r="6" fill="#f2fdff"/>
+
+  <!-- single local endpoint -->
+  <circle cx="512" cy="420" r="58" fill="none" stroke="#3aa6ff" stroke-width="2.5" opacity="0.45"/>
+  <circle cx="512" cy="420" r="100" fill="url(#coreHalo)"/>
+  <circle cx="512" cy="420" r="32" fill="url(#core)"/>
+
+  <!-- wordmark -->
+  <!-- Wordmark and caption are outlined paths, converted from Trebuchet MS
+       Bold/Regular by gui/tools/text2path so the artwork needs no installed font. -->
+  <path d="M247.27 759.45Q247.27 749.97 252.44 743.44Q257.66 736.86 266.34 736.86Q275.91 736.86 280.95 742.80Q286.02 748.73 286.02 759.45Q286.02 770.16 280.72 776.45Q275.45 782.75 265.73 782.75Q256.80 782.75 252.02 776.52Q247.27 770.28 247.27 759.45M255.44 759.45Q255.44 767.22 258.08 771.50Q260.70 775.77 265.73 775.77Q271.64 775.77 274.72 771.58Q277.84 767.41 277.84 759.45Q277.84 743.86 266.34 743.86Q261.08 743.86 258.25 748.09Q255.44 752.30 255.44 759.45 M315.84 765.69L315.84 782.00L307.98 782.00L307.98 737.67Q315.84 737.34 317.19 737.34Q327.69 737.34 332.53 740.58Q337.41 743.80 337.41 750.64Q337.41 765.89 319.42 765.89Q318.09 765.89 315.84 765.69M315.84 744.48L315.84 758.69Q317.84 758.91 319.00 758.91Q324.39 758.91 326.88 757.11Q329.36 755.30 329.36 751.23Q329.36 744.34 318.23 744.34Q317.00 744.34 315.84 744.48 M367.23 744.64L367.23 755.03L381.89 755.03L381.89 761.72L367.23 761.72L367.23 775.00L387.34 775.00L387.34 782.00L359.38 782.00L359.38 737.66L387.67 737.66L387.67 744.64L367.23 744.64 M438.73 782.61L417.20 754.55L417.20 782.03L409.64 782.03L409.64 737.66L413.42 737.66L434.38 764.41L434.38 737.66L441.94 737.66L441.94 782.61L438.73 782.61 M484.06 744.64L484.06 782.00L476.20 782.00L476.20 744.64L462.09 744.64L462.09 737.66L498.81 737.66L498.81 744.64L484.06 744.64 M543.97 782.00L532.12 763.69Q530.34 763.66 527.14 763.47L527.14 782.00L518.97 782.00L518.97 737.66Q519.62 737.66 524.08 737.44Q528.53 737.19 531.25 737.19Q548.14 737.19 548.14 750.27Q548.14 754.20 545.81 757.45Q543.48 760.69 539.94 762.02L553.05 782.00L543.97 782.00M527.14 744.48L527.14 756.81Q529.31 757.00 530.47 757.00Q535.41 757.00 537.67 755.59Q539.97 754.20 539.97 750.19Q539.97 746.91 537.52 745.61Q535.06 744.31 529.80 744.31Q528.53 744.31 527.14 744.48 M571.98 782.00L571.98 737.66L579.86 737.66L579.86 782.00L571.98 782.00 M633.19 782.61L611.66 754.55L611.66 782.03L604.09 782.03L604.09 737.66L607.88 737.66L628.83 764.41L628.83 737.66L636.39 737.66L636.39 782.61L633.19 782.61 M660.62 782.00L660.62 737.66L668.50 737.66L668.50 782.00L660.62 782.00 M710.77 744.64L710.77 782.00L702.91 782.00L702.91 744.64L688.80 744.64L688.80 737.66L725.52 737.66L725.52 744.64L710.77 744.64 M764.11 763.81L764.11 782.00L756.23 782.00L756.23 763.81L741.28 737.66L749.62 737.66L760.14 756.56L770.67 737.66L779.00 737.66L764.11 763.81" fill="#fafafa"/>
+  <path d="M454.08 836.25L444.47 822.66L444.47 836.00L442.06 836.00L442.06 817.41L443.08 817.41L452.44 830.27L452.44 817.41L454.84 817.41L454.84 836.25L454.08 836.25 M470.19 819.69L470.19 824.86L476.34 824.86L476.34 827.02L470.19 827.02L470.19 833.72L478.62 833.72L478.62 836.00L467.66 836.00L467.66 817.41L478.77 817.41L478.77 819.69L470.19 819.69 M502.59 836.25L492.98 822.66L492.98 836.00L490.58 836.00L490.58 817.41L491.59 817.41L500.95 830.27L500.95 817.41L503.36 817.41L503.36 836.25L502.59 836.25 M516.61 836.00L516.61 817.41L519.16 817.41L519.16 836.00L516.61 836.00 M534.94 819.69L534.94 824.86L541.48 824.86L541.48 827.02L534.94 827.02L534.94 836.00L532.41 836.00L532.41 817.41L543.89 817.41L543.89 819.69L534.94 819.69 M555.48 836.00L555.48 817.41L558.03 817.41L558.03 836.00L555.48 836.00 M580.98 836.00L576.38 828.53L572.11 836.00L569.55 836.00L575.03 826.34L569.98 817.39L572.48 817.41L576.45 824.44L580.84 817.41L583.39 817.41L577.61 826.41L583.69 836.00L580.98 836.00" fill="#8b959d"/>
+</svg>

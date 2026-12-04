@@ -2,6 +2,11 @@
 
 Generated from project state (phases 0–5 complete). Source of truth: `README.md`, `BUILD_PROMPT.md`, `SPEC.md`, `docs/PHASE_REPORTS/`.
 
+> **Updated 2026-12-04** — this page records the MVP (phases 0–5) build. The current
+> technical reference, including the native Wails desktop dashboard and the full
+> feature catalogue, is
+> [`OPENTRINITY_TECH_STACK_AND_FEATURES.md`](OPENTRINITY_TECH_STACK_AND_FEATURES.md).
+
 ## Product
 
 OPENTRINITY (NENIFIX) — a Windows-first, local-only, OpenAI-compatible gateway for integrating AI features into company products. Go handles authentication, limits, process lifecycle, configuration and the CLI. **LiteLLM is the only inference router** — it alone maps the public alias `nenifix-coder` to up to three provider slots (A/B/C) and performs ordered A→B→C fallback.
